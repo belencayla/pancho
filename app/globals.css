@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+
+/* neon cyberpunk theme */
+@theme inline {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-neon-yellow: #ffe500;
+  --color-neon-pink: #ff2d78;
+  --color-neon-cyan: #00f5ff;
+  --color-neon-green: #00ff9d;
+  --color-surface: #0c0c12;
+  --color-surface-2: #13131c;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+:root {
+  --background: #050508;
+  --foreground: #f0f0f5;
+}
+
+@layer base {
+  * {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+  html {
+    background-color: var(--background);
+  }
+}
+
+/* ── Neon glow utilities ── */
+@utility glow-yellow {
+  box-shadow: 0 0 12px rgba(255, 229, 0, 0.5), 0 0 24px rgba(255, 229, 0, 0.25);
+}
+@utility glow-pink {
+  box-shadow: 0 0 12px rgba(255, 45, 120, 0.5), 0 0 24px rgba(255, 45, 120, 0.25);
+}
+@utility glow-cyan {
+  box-shadow: 0 0 12px rgba(0, 245, 255, 0.5), 0 0 24px rgba(0, 245, 255, 0.25);
+}
+@utility glow-green {
+  box-shadow: 0 0 12px rgba(0, 255, 157, 0.5), 0 0 24px rgba(0, 255, 157, 0.25);
+}
+@utility text-glow-yellow {
+  text-shadow: 0 0 8px rgba(255, 229, 0, 0.7), 0 0 16px rgba(255, 229, 0, 0.4);
+}
+@utility text-glow-pink {
+  text-shadow: 0 0 8px rgba(255, 45, 120, 0.7), 0 0 16px rgba(255, 45, 120, 0.4);
+}
+@utility text-glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 245, 255, 0.7), 0 0 16px rgba(0, 245, 255, 0.4);
+}
+@utility text-glow-green {
+  text-shadow: 0 0 8px rgba(0, 255, 157, 0.7), 0 0 16px rgba(0, 255, 157, 0.4);
+}
+
+/* ── Grid background ── */
+@utility grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── Animations ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulseNeon {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(255, 229, 0, 0.6), 0 0 24px rgba(255, 229, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 229, 0, 0.9), 0 0 40px rgba(255, 229, 0, 0.5);
+  }
+}
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes loadingBar {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-pulse-neon { animation: pulseNeon 1.8s ease-in-out infinite; }
+.animate-fade-in-up { animation: fadeInUp 0.6s ease-out both; }
+.animate-blink { animation: blink 1s step-end infinite; }
+.animate-loading-bar { animation: loadingBar 2.4s ease-out forwards; }
